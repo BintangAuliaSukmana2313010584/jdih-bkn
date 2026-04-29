@@ -1,0 +1,91 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout title="Publish Dokumen">
+    <!-- Header Halaman -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4 animate-fade-in">
+        <div>
+            <h1 class="text-2xl font-black text-slate-800 tracking-tight">Publish Dokumen</h1>
+            <p class="text-sm text-slate-500 mt-1">Publikasikan dokumen regulasi yang telah disetujui ke portal publik.</p>
+        </div>
+        <div class="flex items-center gap-3">
+            <div class="text-xs px-3 py-1.5 rounded-full bg-white shadow-sm font-semibold border border-slate-200 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse" id="api-indicator"></span>
+                <span id="api-status" class="text-slate-600 font-bold">Menunggu Data...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Card Tabel Data -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/60 overflow-hidden animate-slide-up" style="animation-delay: 100ms; opacity: 0;">
+        <!-- Toolbar Card -->
+        <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row justify-between gap-4 bg-slate-50/50">
+            <div class="relative w-full sm:max-w-xs">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
+                <input type="text" placeholder="Cari Dokumen..." class="w-full pl-10 pr-10 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all shadow-sm">
+            </div>
+        </div>
+
+        <!-- Tabel -->
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+                <thead class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider font-bold border-b border-slate-100">
+                    <tr>
+                        <th class="px-6 py-4 text-center w-16">No</th>
+                        <th class="px-6 py-4">No. Dokumen</th>
+                        <th class="px-6 py-4">Judul Regulasi</th>
+                        <th class="px-6 py-4">Catatan Verifikator</th>
+                        <th class="px-6 py-4 text-center">Status</th>
+                        <th class="px-6 py-4 text-center w-32">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 bg-white">
+                    <tr class="hover:bg-slate-50/80 transition-colors group">
+                        <td class="px-6 py-4 text-center text-slate-500 font-medium">1</td>
+                        <td class="px-6 py-4 font-bold text-slate-700">PerKa-BKN/12/2026</td>
+                        <td class="px-6 py-4 text-slate-600">Pedoman Pelaksanaan Manajemen Kinerja ASN</td>
+                        <td class="px-6 py-4 text-slate-500 text-xs font-semibold">Telah disetujui, siap tayang.</td>
+                        <td class="px-6 py-4 text-center">
+                            <span class="bg-emerald-50 text-emerald-600 px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wide">Siap Publish</span>
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            <button class="bg-blue-50 text-blue-600 px-4 py-2 rounded-xl hover:bg-blue-600 hover:text-white transition-all text-xs font-bold shadow-sm hover:shadow-md hover:-translate-y-0.5 cursor-pointer">
+                                Publish
+                            </button>
+                        </td>
+                    </tr>
+                    <tr class="hover:bg-slate-50/80 transition-colors group">
+                        <td class="px-6 py-4 text-center text-slate-500 font-medium">2</td>
+                        <td class="px-6 py-4 font-bold text-slate-700">SE-Dir/04/2026</td>
+                        <td class="px-6 py-4 text-slate-600">Surat Edaran Cuti Bersama Idul Fitri</td>
+                        <td class="px-6 py-4 text-slate-500 text-xs font-semibold">Lampiran telah diverifikasi.</td>
+                        <td class="px-6 py-4 text-center">
+                            <span class="bg-emerald-50 text-emerald-600 px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wide">Siap Publish</span>
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            <button class="bg-blue-50 text-blue-600 px-4 py-2 rounded-xl hover:bg-blue-600 hover:text-white transition-all text-xs font-bold shadow-sm hover:shadow-md hover:-translate-y-0.5 cursor-pointer">
+                                Publish
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const statusEl = document.getElementById('api-status');
+            const indicatorEl = document.getElementById('api-indicator');
+            
+            if (statusEl) {
+                setTimeout(() => {
+                    statusEl.textContent = 'Menunggu Endpoint Backend';
+                    statusEl.className = 'text-blue-600 font-bold';
+                    if (indicatorEl) indicatorEl.className = 'w-2 h-2 rounded-full bg-blue-500';
+                }, 1000);
+            }
+        });
+    </script>
+</MainLayout>

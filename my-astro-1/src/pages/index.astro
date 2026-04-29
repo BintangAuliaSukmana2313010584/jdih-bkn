@@ -1,0 +1,214 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout title="Dashboard">
+  <div class="max-w-7xl mx-auto">
+    
+    <div class="mb-8">
+      <h1 class="text-[28px] font-bold tracking-tight mb-1 text-gradient">Ringkasan Statistik</h1>
+      <p class="text-sm text-[var(--text-muted)]">JDIH / Dashboard</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-12">
+      
+      <a href="/dokumen" class="block group no-underline text-inherit hover:-translate-y-1 transition-all duration-300">
+        <div class="bg-[var(--bg-surface)] rounded-2xl p-6 shadow-sm border border-[var(--border-subtle)] h-full flex flex-col justify-between">
+          <div class="flex items-start justify-between mb-6">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-white shadow-lg"
+                 style="background-color: var(--primary-500); box-shadow: 0 10px 15px -3px rgba(38,156,214,0.25);">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+            </div>
+            <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full"
+                  style="background-color: var(--success-100); color: var(--success-600);">+12%</span>
+          </div>
+          <div>
+            <div class="text-[11px] font-bold text-[var(--text-muted)] uppercase tracking-widest mb-1">Dokumen Baru</div>
+            <div id="stat-baru" class="text-4xl font-black text-[var(--text-heading)] tracking-tight stat-value">...</div>
+          </div>
+        </div>
+      </a>
+
+      <a href="/dokumen" class="block group no-underline text-inherit hover:-translate-y-1 transition-all duration-300">
+        <div class="bg-[var(--bg-surface)] rounded-2xl p-6 shadow-sm border border-[var(--border-subtle)] h-full flex flex-col justify-between">
+          <div class="flex items-start justify-between mb-6">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-white shadow-lg"
+                 style="background-color: var(--secondary-500); box-shadow: 0 10px 15px -3px rgba(220,29,93,0.25);">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path></svg>
+            </div>
+          </div>
+          <div>
+            <div class="text-[11px] font-bold text-[var(--text-muted)] uppercase tracking-widest mb-1">Dokumen Lama</div>
+            <div id="stat-lama" class="text-4xl font-black text-[var(--text-heading)] tracking-tight stat-value">...</div>
+          </div>
+        </div>
+      </a>
+
+      <a href="/perbaikan-dokumen" class="block group no-underline text-inherit hover:-translate-y-1 transition-all duration-300">
+        <div class="bg-[var(--bg-surface)] rounded-2xl p-6 shadow-sm border border-[var(--border-subtle)] h-full flex flex-col justify-between">
+          <div class="flex items-start justify-between mb-6">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-white shadow-lg"
+                 style="background-color: var(--warning-500); box-shadow: 0 10px 15px -3px rgba(245,158,11,0.25);">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+            </div>
+          </div>
+          <div>
+            <div class="text-[11px] font-bold text-[var(--text-muted)] uppercase tracking-widest mb-1">Perlu Diperbaiki</div>
+            <div id="stat-revisi" class="text-4xl font-black text-[var(--text-heading)] tracking-tight stat-value">...</div>
+          </div>
+        </div>
+      </a>
+
+      <a href="/publish-dokumen" class="block group no-underline text-inherit hover:-translate-y-1 transition-all duration-300">
+        <div class="bg-[var(--bg-surface)] rounded-2xl p-6 shadow-sm border border-[var(--border-subtle)] h-full flex flex-col justify-between">
+          <div class="flex items-start justify-between mb-6">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-white shadow-lg"
+                 style="background-color: var(--success-500); box-shadow: 0 10px 15px -3px rgba(16,185,129,0.25);">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 10.5L21 3m-7.5 7.5L9 15m4.5-4.5L13.5 21l-3-3-3 3-1.5-6L3 13.5l3-3 3-3 6 1.5z"></path></svg>
+            </div>
+          </div>
+          <div>
+            <div class="text-[11px] font-bold text-[var(--text-muted)] uppercase tracking-widest mb-1">Telah Publish</div>
+            <div id="stat-publish" class="text-4xl font-black text-[var(--text-heading)] tracking-tight stat-value">...</div>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="rounded-[2rem] p-10 md:p-12 text-white relative overflow-hidden shadow-2xl max-w-5xl gradient-hero">
+      <div class="relative z-10">
+        <h2 class="text-3xl font-bold mb-3 tracking-tight">
+          Selamat Datang di Portal JDIH 
+          <span style="color: rgba(255,255,255,0.85);">B</span><span style="color: rgba(255,200,220,0.9);">K</span><span style="color: rgba(255,255,255,0.85);">N</span>
+        </h2>
+        <p class="text-lg leading-relaxed max-w-lg" style="color: rgba(255,255,255,0.85);">Kelola seluruh regulasi dan dokumentasi hukum kedeputian dengan cepat, aman, dan efisien.</p>
+      </div>
+    </div>
+
+    <footer class="mt-16 pt-8 border-t border-[var(--border-subtle)] pb-8">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-[var(--text-muted)]">
+        <div>
+          © 2026 JDIH 
+          <span class="font-bold" style="color: var(--primary-500);">B</span><span class="font-bold" style="color: var(--secondary-500);">K</span><span class="font-bold" style="color: var(--primary-500);">N</span> 
+          • PPSIASN Design System
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[var(--border-subtle)]"
+               style="background-color: var(--neutral-50);">
+            <span class="relative flex h-2.5 w-2.5">
+              <span id="api-ping" class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style="background-color: var(--success-400);"></span>
+              <span id="api-dot" class="relative inline-flex rounded-full h-2.5 w-2.5" style="background-color: var(--success-500);"></span>
+            </span>
+            <span id="api-status" class="font-bold text-xs tracking-wide" style="color: var(--success-600);">Terhubung API Golang</span>
+          </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+  type StatKey = 'stat-baru' | 'stat-lama' | 'stat-revisi' | 'stat-publish';
+
+  type ApiResponse = {
+    dokumen_baru: number;
+    dokumen_lama: number;
+    perlu_diperbaiki: number;
+    telah_publish: number;
+  };
+
+  const prevData: Record<StatKey, number> = {
+    'stat-baru': -1,
+    'stat-lama': -1,
+    'stat-revisi': -1,
+    'stat-publish': -1
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    fetchDashboardStats();
+    setInterval(fetchDashboardStats, 5000);
+  });
+
+  // ✅ FIX: semua parameter sekarang ada type
+  function animateValue(
+    obj: HTMLElement,
+    start: number,
+    end: number,
+    duration: number
+  ) {
+    let startTimestamp: number | null = null;
+
+    const step = (timestamp: number) => {
+      if (!startTimestamp) startTimestamp = timestamp;
+
+      const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+      const easeOut = 1 - Math.pow(1 - progress, 3);
+
+      obj.innerHTML = Math.floor(easeOut * (end - start) + start).toString();
+
+      if (progress < 1) {
+        window.requestAnimationFrame(step);
+      }
+    };
+
+    window.requestAnimationFrame(step);
+  }
+
+  async function fetchDashboardStats() {
+    const stats: Record<StatKey, keyof ApiResponse> = {
+      'stat-baru': 'dokumen_baru',
+      'stat-lama': 'dokumen_lama',
+      'stat-revisi': 'perlu_diperbaiki',
+      'stat-publish': 'telah_publish'
+    };
+
+    const statusEl = document.getElementById('api-status') as HTMLElement | null;
+    const dotEl = document.getElementById('api-dot') as HTMLElement | null;
+    const pingEl = document.getElementById('api-ping') as HTMLElement | null;
+
+    try {
+      const response = await fetch('http://localhost:8080/api/stats');
+
+      if (!response.ok) throw new Error('Offline');
+
+      const data: ApiResponse = await response.json();
+
+      (Object.entries(stats) as [StatKey, keyof ApiResponse][]).forEach(
+        ([statId, dataKey]) => {
+          const valueEl = document.getElementById(statId) as HTMLElement | null;
+
+          if (valueEl && data[dataKey] !== undefined) {
+            const newValue = data[dataKey];
+
+            if (prevData[statId] !== newValue) {
+              animateValue(
+                valueEl,
+                Math.max(0, prevData[statId]),
+                newValue,
+                1500
+              );
+
+              prevData[statId] = newValue;
+            }
+          }
+        }
+      );
+
+      // ✅ status connected
+      if (statusEl && dotEl && pingEl) {
+        statusEl.textContent = "Terhubung";
+        statusEl.style.color = "var(--success-600)";
+        dotEl.style.backgroundColor = "var(--success-500)";
+        pingEl.style.backgroundColor = "var(--success-400)";
+        pingEl.classList.remove('hidden');
+      }
+    } catch (error) {
+      // ❌ status error
+      if (statusEl && dotEl && pingEl) {
+        statusEl.textContent = "Backend Offline";
+        statusEl.style.color = "var(--error-600)";
+        dotEl.style.backgroundColor = "var(--error-500)";
+        pingEl.classList.add('hidden');
+      }
+    }
+  }
+  </script>
+</MainLayout>

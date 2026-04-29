@@ -1,0 +1,13 @@
+---
+const { title, price, sold, image } = Astro.props;
+---
+<a href="#" class="shopee-card">
+    <img src={image} alt={title} class="w-full h-48 object-cover bg-gray-200">
+    <div class="p-2.5 flex flex-col grow justify-between">
+        <div class="shopee-product-title">{title}</div>
+        <div class="flex justify-between items-center mt-auto">
+            <span class="shopee-price">{price}</span>
+            <span class="text-[11px] text-gray-500">{sold}</span>
+        </div>
+    </div>
+</a>

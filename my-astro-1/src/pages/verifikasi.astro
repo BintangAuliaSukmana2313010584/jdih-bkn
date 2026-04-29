@@ -1,0 +1,136 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout title="Verifikasi Dokumen">
+    <!-- Header Halaman -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4 animate-fade-in">
+        <div>
+            <h1 class="text-2xl font-black text-slate-800 tracking-tight">Verifikasi Dokumen</h1>
+            <p class="text-sm text-slate-500 mt-1">Periksa dan setujui draf regulasi sebelum dipublikasikan ke portal JDIH.</p>
+        </div>
+        <div class="flex items-center gap-3">
+            <div class="text-xs px-3 py-1.5 rounded-full bg-white shadow-sm font-semibold border border-slate-200 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse" id="api-indicator"></span>
+                <span id="api-status" class="text-slate-600 font-bold">Menunggu Data...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Card Tabel Data -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/60 overflow-hidden animate-slide-up" style="animation-delay: 100ms; opacity: 0;">
+        <!-- Toolbar Card -->
+        <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row justify-between gap-4 bg-slate-50/50">
+            <div class="relative w-full sm:max-w-xs">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
+                <input type="text" placeholder="Cari Antrean (No / Judul)..." class="w-full pl-10 pr-10 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all shadow-sm">
+            </div>
+        </div>
+
+        <!-- Tabel -->
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+                <thead class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider font-bold border-b border-slate-100">
+                    <tr>
+                        <th class="px-6 py-4 text-center w-16">No</th>
+                        <th class="px-6 py-4">No. Dokumen</th>
+                        <th class="px-6 py-4">Judul Regulasi</th>
+                        <th class="px-6 py-4">Pengunggah</th>
+                        <th class="px-6 py-4 text-center">Tanggal Input</th>
+                        <th class="px-6 py-4 text-center min-w-48">Aksi Verifikasi</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 bg-white">
+                    <tr class="hover:bg-slate-50/80 transition-colors group">
+                        <td class="px-6 py-4 text-center text-slate-500 font-medium">1</td>
+                        <td class="px-6 py-4 font-bold text-slate-700">PerKa-BKN/15/2026</td>
+                        <td class="px-6 py-4 text-slate-600">SOP Manajemen Kinerja ASN Berbasis Digital</td>
+                        <td class="px-6 py-4 text-slate-600">
+                            <div class="flex items-center gap-3">
+                                <div class="w-7 h-7 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center text-xs font-bold ring-1 ring-blue-100">A</div>
+                                <span class="font-medium">Andi Pratama</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 text-center text-slate-500">22 Apr 2026</td>
+                        <td class="px-6 py-4 text-center">
+                            <div class="flex justify-center gap-2">
+                                <button class="btn-action bg-emerald-50 text-emerald-600 px-4 py-2 rounded-xl hover:bg-emerald-500 hover:text-white transition-all text-xs font-bold shadow-sm hover:shadow-md hover:-translate-y-0.5 cursor-pointer" data-action="setuju" data-title="SOP Manajemen Kinerja ASN Berbasis Digital">Setujui</button>
+                                <button class="btn-action bg-red-50 text-red-600 px-4 py-2 rounded-xl hover:bg-red-500 hover:text-white transition-all text-xs font-bold shadow-sm hover:shadow-md hover:-translate-y-0.5 cursor-pointer" data-action="tolak" data-title="SOP Manajemen Kinerja ASN Berbasis Digital">Tolak</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr class="hover:bg-slate-50/80 transition-colors group">
+                        <td class="px-6 py-4 text-center text-slate-500 font-medium">2</td>
+                        <td class="px-6 py-4 font-bold text-slate-700">SE-Kep/08/2026</td>
+                        <td class="px-6 py-4 text-slate-600">Pemberitahuan Cuti Bersama ASN 2026</td>
+                        <td class="px-6 py-4 text-slate-600">
+                            <div class="flex items-center gap-3">
+                                <div class="w-7 h-7 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs font-bold ring-1 ring-indigo-100">R</div>
+                                <span class="font-medium">Rina Melati</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 text-center text-slate-500">21 Apr 2026</td>
+                        <td class="px-6 py-4 text-center">
+                            <div class="flex justify-center gap-2">
+                                <button class="btn-action bg-emerald-50 text-emerald-600 px-4 py-2 rounded-xl hover:bg-emerald-500 hover:text-white transition-all text-xs font-bold shadow-sm hover:shadow-md hover:-translate-y-0.5 cursor-pointer" data-action="setuju" data-title="Pemberitahuan Cuti Bersama ASN 2026">Setujui</button>
+                                <button class="btn-action bg-red-50 text-red-600 px-4 py-2 rounded-xl hover:bg-red-500 hover:text-white transition-all text-xs font-bold shadow-sm hover:shadow-md hover:-translate-y-0.5 cursor-pointer" data-action="tolak" data-title="Pemberitahuan Cuti Bersama ASN 2026">Tolak</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const statusEl = document.getElementById('api-status');
+            const indicatorEl = document.getElementById('api-indicator');
+            
+            if (statusEl) {
+                setTimeout(() => {
+                    statusEl.textContent = 'Menunggu Endpoint Backend';
+                    statusEl.className = 'text-blue-600 font-bold';
+                    if(indicatorEl) indicatorEl.className = 'w-2 h-2 rounded-full bg-blue-500';
+                }, 1000);
+            }
+
+            const actionButtons = document.querySelectorAll('.btn-action');
+            actionButtons.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const target = e.currentTarget as HTMLElement;
+                    const action = target.getAttribute('data-action');
+                    const title = target.getAttribute('data-title');
+
+                    if (action === 'setuju') {
+                        if(confirm(`Yakin ingin MENYETUJUI dokumen:\n"${title}"?`)) {
+                            showToast('✅ Dokumen berhasil disetujui dan siap di-publish!', 'success');
+                            target.closest('tr')?.remove();
+                        }
+                    } else if (action === 'tolak') {
+                        const alasan = prompt(`Masukkan alasan PENOLAKAN untuk dokumen:\n"${title}"`);
+                        if(alasan) {
+                            showToast('❌ Dokumen ditolak dan dikembalikan untuk direvisi.', 'error');
+                            target.closest('tr')?.remove(); 
+                        }
+                    }
+                });
+            });
+        });
+
+        function showToast(message: string, type: 'success' | 'error' = 'success'): void {
+            const toast = document.createElement('div');
+            toast.className = `fixed top-4 right-4 z-[1000] p-4 rounded-xl shadow-2xl text-sm font-bold transform translate-x-full transition-all duration-300 ${
+                type === 'success' ? 'bg-emerald-500 text-white' : 'bg-red-500 text-white'
+            }`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => toast.classList.remove('translate-x-full'), 100);
+            setTimeout(() => {
+                toast.classList.add('translate-x-full');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</MainLayout>

@@ -1,0 +1,184 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout title="Daftar Dokumen">
+    <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+            <div>
+                <h1 class="text-2xl font-bold text-slate-800">Daftar Dokumen Hukum</h1>
+                <p class="text-sm text-slate-500 mt-1">Kelola dan telusuri seluruh produk hukum BKN</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <button id="btn-tambah" class="flex items-center gap-2 bg-blue-600 text-white px-5 py-2.5 rounded-xl font-bold text-sm hover:bg-blue-700 transition-all shadow-md shadow-blue-200 cursor-pointer">
+                    <span class="text-lg">+</span> Dokumen Baru
+                </button>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left">
+                    <thead class="bg-slate-50 text-slate-500 font-bold border-b border-slate-200 uppercase tracking-wider text-[11px]">
+                        <tr>
+                            <th class="px-6 py-4 text-center w-16">No</th>
+                            <th class="px-6 py-4">No. Dokumen</th>
+                            <th class="px-6 py-4 min-w-[250px]">Judul Dokumen</th>
+                            <th class="px-6 py-4 text-center">Tahun</th>
+                            <th class="px-6 py-4 text-center">Status</th>
+                            <th class="px-6 py-4 text-center">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body" class="divide-y divide-slate-100 text-slate-600">
+                        <tr class="hover:bg-slate-50 transition-colors">
+                            <td class="px-6 py-4 text-center text-slate-400">1</td>
+                            <td class="px-6 py-4 font-semibold text-slate-700">PerBKN No. 1 2026</td>
+                            <td class="px-6 py-4">
+                                <div class="text-slate-700 font-bold mb-0.5">Sistem Informasi Manajemen ASN Nasional</div>
+                                <div class="text-[10px] text-blue-500 font-bold uppercase">Peraturan BKN</div>
+                            </td>
+                            <td class="px-6 py-4 text-center font-medium">2026</td>
+                            <td class="px-6 py-4 text-center">
+                                <span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-tight">Berlaku</span>
+                            </td>
+                            <td class="px-6 py-4 text-center">
+                                <button class="text-blue-500 hover:text-blue-700 font-bold text-xs bg-blue-50 px-3 py-1.5 rounded-lg transition-colors cursor-pointer">Lihat</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-tambah-dokumen" class="fixed inset-0 z-50 flex items-center justify-center opacity-0 invisible transition-all duration-300">
+        <div id="modal-overlay" class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm cursor-pointer"></div>
+        
+        <div id="modal-content" class="bg-white rounded-2xl shadow-2xl w-full max-w-lg relative z-10 transform scale-95 transition-all duration-300">
+            <div class="p-6 border-b border-slate-100 flex justify-between items-center">
+                <h3 class="text-xl font-bold text-slate-800">Unggah Dokumen Baru</h3>
+                <button id="btn-close" class="text-slate-400 hover:text-red-500 transition-colors text-xl cursor-pointer">&times;</button>
+            </div>
+            
+            <form id="form-dokumen" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-2">Nomor Dokumen</label>
+                    <input type="text" id="input-no" required placeholder="Contoh: SE-05/BKN/2026" class="w-full px-4 py-2.5 text-sm border border-slate-200 rounded-xl outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-2">Judul Regulasi</label>
+                    <textarea id="input-judul" required rows="2" placeholder="Masukkan judul dokumen..." class="w-full px-4 py-2.5 text-sm border border-slate-200 rounded-xl outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all custom-scrollbar"></textarea>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-2">Jenis</label>
+                        <select id="input-jenis" required class="w-full px-4 py-2.5 text-sm border border-slate-200 rounded-xl outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all bg-white cursor-pointer">
+                            <option value="Peraturan BKN">Peraturan BKN</option>
+                            <option value="Surat Keputusan">Surat Keputusan</option>
+                            <option value="Surat Edaran">Surat Edaran</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-2">Tahun</label>
+                        <input type="number" id="input-tahun" required value="2026" class="w-full px-4 py-2.5 text-sm border border-slate-200 rounded-xl outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-2">File PDF</label>
+                    <input type="file" accept=".pdf" class="w-full text-sm text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-bold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer">
+                </div>
+                
+                <div class="pt-4 flex justify-end gap-3 border-t border-slate-100 mt-6">
+                    <button type="button" id="btn-batal" class="px-5 py-2.5 text-sm font-bold text-slate-500 hover:text-slate-700 hover:bg-slate-50 rounded-xl transition-all cursor-pointer">Batal</button>
+                    <button type="submit" class="px-5 py-2.5 text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-md shadow-blue-200 transition-all cursor-pointer">Simpan Dokumen</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('modal-tambah-dokumen');
+            const modalContent = document.getElementById('modal-content');
+            const btnTambah = document.getElementById('btn-tambah');
+            const btnClose = document.getElementById('btn-close');
+            const btnBatal = document.getElementById('btn-batal');
+            const overlay = document.getElementById('modal-overlay');
+            const form = document.getElementById('form-dokumen');
+            const tableBody = document.getElementById('table-body');
+            
+            let rowCount = 1; // Untuk nomor urut tabel
+
+            // Fungsi Buka Modal
+            const openModal = () => {
+                if(modal && modalContent) {
+                    modal.classList.remove('opacity-0', 'invisible');
+                    modalContent.classList.remove('scale-95');
+                    modalContent.classList.add('scale-100');
+                }
+            };
+
+            // Fungsi Tutup Modal
+            const closeModal = () => {
+                if(modal && modalContent) {
+                    modal.classList.add('opacity-0', 'invisible');
+                    modalContent.classList.remove('scale-100');
+                    modalContent.classList.add('scale-95');
+                    if(form) (form as HTMLFormElement).reset(); // Reset form saat ditutup
+                }
+            };
+
+            // Event Listeners Klik Buka/Tutup
+            if(btnTambah) btnTambah.addEventListener('click', openModal);
+            if(btnClose) btnClose.addEventListener('click', closeModal);
+            if(btnBatal) btnBatal.addEventListener('click', closeModal);
+            if(overlay) overlay.addEventListener('click', closeModal);
+
+            // Logic Submit Form -> Tambah baris ke Tabel
+            if(form && tableBody) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault(); // Mencegah reload halaman
+                    
+                    // Ambil nilai dari inputan form
+                    const noDok = (document.getElementById('input-no') as HTMLInputElement).value;
+                    const judul = (document.getElementById('input-judul') as HTMLInputElement).value;
+                    const jenis = (document.getElementById('input-jenis') as HTMLSelectElement).value;
+                    const tahun = (document.getElementById('input-tahun') as HTMLInputElement).value;
+                    
+                    // Warna lencana berdasarkan jenis
+                    let jenisColor = "text-blue-500";
+                    if(jenis === "Surat Keputusan") jenisColor = "text-purple-500";
+                    if(jenis === "Surat Edaran") jenisColor = "text-amber-500";
+
+                    rowCount++;
+
+                    // Buat baris baru HTML
+                    const newRow = document.createElement('tr');
+                    newRow.className = "hover:bg-slate-50 transition-colors animate-[fadeIn_0.5s_ease-out]";
+                    newRow.innerHTML = `
+                        <td class="px-6 py-4 text-center text-slate-400">${rowCount}</td>
+                        <td class="px-6 py-4 font-semibold text-slate-700">${noDok}</td>
+                        <td class="px-6 py-4">
+                            <div class="text-slate-700 font-bold mb-0.5">${judul}</div>
+                            <div class="text-[10px] ${jenisColor} font-bold uppercase">${jenis}</div>
+                        </td>
+                        <td class="px-6 py-4 text-center font-medium">${tahun}</td>
+                        <td class="px-6 py-4 text-center">
+                            <span class="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-tight">Menunggu Verifikasi</span>
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            <button class="text-blue-500 hover:text-blue-700 font-bold text-xs bg-blue-50 px-3 py-1.5 rounded-lg transition-colors cursor-pointer">Lihat</button>
+                        </td>
+                    `;
+
+                    // Masukkan baris baru ke paling atas tabel
+                    tableBody.insertBefore(newRow, tableBody.firstChild);
+                    
+                    // Tutup modal dan beri notifikasi
+                    closeModal();
+                    alert(`Dokumen "${noDok}" berhasil ditambahkan dan menunggu verifikasi!`);
+                });
+            }
+        });
+    </script>
+</MainLayout>

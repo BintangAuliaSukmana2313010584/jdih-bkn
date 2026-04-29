@@ -1,0 +1,105 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout title="Master Pengguna">
+    <div class="max-w-7xl mx-auto">
+        <div class="flex items-center justify-between mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-slate-800 tracking-tight">Master Pengguna</h1>
+                <p class="text-sm text-slate-500 mt-1">Manajemen peran dan hak akses pengguna sistem JDIH</p>
+            </div>
+            <div class="text-sm font-semibold text-slate-600 bg-white px-4 py-2.5 rounded-xl border border-slate-200 flex items-center gap-2 shadow-sm">
+                API Status: <span id="api-status" class="text-amber-500 font-bold ml-1">Loading...</span>
+            </div>
+        </div>
+
+        <div id="user-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="bg-gradient-to-br from-blue-500 to-indigo-600 text-white p-6 rounded-2xl shadow-lg hover:-translate-y-2 transition-all">
+                <h2 class="text-2xl font-bold mb-4">Admin Super</h2>
+                <p class="opacity-90 text-sm">Full access ke seluruh sistem</p>
+            </div>
+            <div class="bg-gradient-to-br from-emerald-500 to-teal-600 text-white p-6 rounded-2xl shadow-lg hover:-translate-y-2 transition-all">
+                <h2 class="text-2xl font-bold mb-4">Operator</h2>
+                <p class="opacity-90 text-sm">Kelola dokumen harian</p>
+            </div>
+            <div class="bg-gradient-to-br from-orange-500 to-red-600 text-white p-6 rounded-2xl shadow-lg hover:-translate-y-2 transition-all">
+                <h2 class="text-2xl font-bold mb-4">Verifikator</h2>
+                <p class="opacity-90 text-sm">Review & approve dokumen</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initUsers();
+        });
+
+        async function initUsers() {
+            const container = document.getElementById('user-container');
+            const statusEl = document.getElementById('api-status');
+
+            // Kumpulan ikon dinamis untuk mempercantik kartu
+            const icons = [
+                `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>`, // Shield (Admin)
+                `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path>`, // Database (Operator)
+                `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>` // Check Circle (Verifikator)
+            ];
+
+            try {
+                const res = await fetch('http://localhost:8080/api/users');
+                if (!res.ok) throw new Error('API Error');
+                
+                const data = await res.json();
+
+                if (container && data.length > 0) {
+                    container.innerHTML = ''; // Hapus data statis/fallback
+
+                    // Loop data dari Golang dan buat elemen HTML
+                    data.forEach((user: any, index: number) => {
+                        const card = document.createElement('div');
+                        
+                        // Gunakan gradien dari API Golang
+                        const grad = user.grad || user.Grad || 'bg-slate-500';
+                        const role = user.role || user.Role || 'User';
+                        const desc = user.desc || user.Desc || 'Akses Sistem';
+                        
+                        // Pilih ikon berdasarkan urutan, default ke ikon pertama jika lebih dari 3
+                        const svgIcon = icons[index % icons.length];
+
+                        // TAMPILAN BARU (Desain Premium) tanpa merusak logika data
+                        card.className = `${grad} rounded-2xl p-6 text-white shadow-lg transform transition-all duration-300 hover:-translate-y-2 hover:shadow-xl group cursor-pointer relative overflow-hidden`;
+                        card.innerHTML = `
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full blur-2xl transform translate-x-8 -translate-y-8 group-hover:scale-150 transition-transform duration-500"></div>
+                            
+                            <div class="relative z-10">
+                                <div class="flex justify-between items-start mb-6">
+                                    <div class="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center backdrop-blur-md border border-white/30 shadow-inner group-hover:scale-110 transition-transform duration-300">
+                                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            ${svgIcon}
+                                        </svg>
+                                    </div>
+                                    <span class="bg-white/20 text-white text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider border border-white/10">Active Role</span>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-2 tracking-tight">${role}</h3>
+                                <p class="text-white/80 text-sm leading-relaxed">${desc}</p>
+                            </div>
+                        `;
+                        container.appendChild(card);
+                    });
+                }
+
+                if (statusEl) {
+                    statusEl.textContent = 'Terhubung';
+                    statusEl.className = 'text-emerald-500 font-bold ml-1';
+                }
+            } catch (e) {
+                console.error("Backend Offline:", e);
+                if (statusEl) {
+                    statusEl.textContent = 'Offline';
+                    statusEl.className = 'text-red-500 font-bold ml-1';
+                }
+            }
+        }
+    </script>
+</MainLayout>

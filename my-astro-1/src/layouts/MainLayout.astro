@@ -1,0 +1,31 @@
+---
+import '../styles/global.css';
+import Sidebar from '../components/sidebar/Sidebar.astro';
+import Navbar from '../components/navbar/Navbar.astro';
+
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="id" class="h-full">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title} | JDIH BKN</title>
+  </head>
+  <body class="h-screen bg-slate-50 font-sans antialiased overflow-hidden flex relative">
+    
+    <Sidebar />
+    
+    <div id="main-content" class="flex flex-col w-full min-h-screen transition-all duration-300 ml-0 lg:ml-64">
+      <Navbar />
+      <main class="flex-1 overflow-y-auto p-8 custom-scrollbar">
+        <slot />
+      </main>
+    </div>
+    
+  </body>
+</html>

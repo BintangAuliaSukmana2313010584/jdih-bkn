@@ -1,0 +1,330 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import '../styles/global.css';
+---
+
+<MainLayout title="Master Grup">
+    <!-- Header Halaman -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4 animate-fade-in">
+        <div>
+            <h1 class="text-2xl font-black text-slate-800 tracking-tight">Master Grup</h1>
+            <p class="text-sm text-slate-500 mt-1">Kelola data grup dan pembagian hak akses pengguna JDIH.</p>
+        </div>
+        <div class="flex items-center gap-3">
+            <div class="text-xs px-3 py-1.5 rounded-full bg-white shadow-sm font-semibold border border-slate-200 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse" id="api-indicator"></span>
+                <span id="api-status" class="text-slate-600">Loading...</span>
+            </div>
+            <button id="btn-tambah" class="bg-blue-600 text-white px-5 py-2.5 rounded-xl font-semibold text-sm hover:bg-blue-700 transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5 flex items-center gap-2">
+                <span>+</span> Tambah Grup
+            </button>
+        </div>
+    </div>
+
+    <!-- Card Tabel Data -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/60 overflow-hidden animate-slide-up" style="animation-delay: 100ms; opacity: 0;">
+        <!-- Toolbar Card -->
+        <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row justify-between gap-4 bg-slate-50/50">
+            <div class="relative w-full sm:max-w-xs">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
+                <input id="search-input" type="text" placeholder="Cari grup atau deskripsi..." class="w-full pl-10 pr-10 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all shadow-sm">
+                <button id="btn-clear-search" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-red-500 hidden transition-colors" title="Hapus pencarian">✖</button>
+            </div>
+        </div>
+
+        <!-- Tabel -->
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+                <thead class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider font-bold border-b border-slate-100">
+                    <tr>
+                        <th class="px-6 py-4 text-center w-16">No</th>
+                        <th class="px-6 py-4 text-center w-24">Akses</th>
+                        <th class="px-6 py-4">Nama Grup</th>
+                        <th class="px-6 py-4">Deskripsi</th>
+                        <th class="px-6 py-4 text-center w-32">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body" class="divide-y divide-slate-100 bg-white">
+                    <!-- Baris tabel akan dirender oleh JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal Form (Tambah/Edit) -->
+    <div id="modal-grup" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg border border-slate-100 transform transition-all animate-modal">
+            <div class="flex justify-between items-center p-6 border-b border-slate-100">
+                <h3 id="modal-title" class="text-lg font-bold text-slate-800 tracking-tight">Detail Grup</h3>
+                <button class="btn-close w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 text-slate-500 hover:bg-red-100 hover:text-red-600 transition-colors font-bold">&times;</button>
+            </div>
+            
+            <div class="p-6 space-y-5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">Nama Grup</label>
+                    <input id="input-nama" type="text" placeholder="Misal: Administrator" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">Deskripsi Lengkap</label>
+                    <textarea id="input-deskripsi" placeholder="Jelaskan peran atau fungsi grup ini..." rows="3" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all resize-none"></textarea>
+                </div>
+            </div>
+            
+            <div class="flex justify-end gap-3 p-6 border-t border-slate-100 bg-slate-50/50 rounded-b-2xl">
+                <button class="btn-close px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-200 transition-colors">Batal</button>
+                <button id="btn-save" class="bg-blue-600 text-white px-6 py-2.5 rounded-xl text-sm font-bold hover:bg-blue-700 transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5">Simpan Data</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        interface Grup {
+            id: number;
+            nama: string;
+            deskripsi: string;
+        }
+
+        let currentEditId: number | null = null;
+        let allGroups: Grup[] = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initMasterGrup();
+        });
+
+        function initMasterGrup(): void {
+            setupEventListeners();
+            fetchGroups();
+        }
+
+        function setupEventListeners(): void {
+            const btnTambah = document.getElementById('btn-tambah') as HTMLButtonElement;
+            const btnSave = document.getElementById('btn-save') as HTMLButtonElement;
+            const btnClearSearch = document.getElementById('btn-clear-search') as HTMLButtonElement;
+            const searchInput = document.getElementById('search-input') as HTMLInputElement;
+            const tableBody = document.getElementById('table-body') as HTMLElement;
+            const btnCloses = document.querySelectorAll('.btn-close');
+
+            btnTambah?.addEventListener('click', () => openModal(null));
+            btnSave?.addEventListener('click', saveGroup);
+            btnClearSearch?.addEventListener('click', clearSearch);
+            searchInput?.addEventListener('input', handleSearch);
+            tableBody?.addEventListener('click', handleTableClick);
+
+            btnCloses.forEach(btn => {
+                btn.addEventListener('click', closeAllModals);
+            });
+        }
+
+        async function fetchGroups(searchTerm: string = ''): Promise<void> {
+            const apiStatus = document.getElementById('api-status') as HTMLElement;
+            const apiIndicator = document.getElementById('api-indicator') as HTMLElement;
+            
+            try {
+                if (apiStatus) {
+                    apiStatus.textContent = 'Loading...';
+                    apiStatus.className = 'text-amber-600 font-bold';
+                    if (apiIndicator) apiIndicator.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+                }
+
+                const response = await fetch('http://localhost:8080/api/groups');
+                if (!response.ok) throw new Error('API Error');
+
+                allGroups = await response.json() as Grup[];
+                renderTable(searchTerm);
+                if (apiStatus) {
+                    apiStatus.textContent = 'Online';
+                    apiStatus.className = 'text-emerald-600 font-bold';
+                    if (apiIndicator) apiIndicator.className = 'w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)]';
+                }
+            } catch (error) {
+                console.error(error);
+                const tableBody = document.getElementById('table-body') as HTMLElement;
+                if (tableBody) {
+                    tableBody.innerHTML = '<tr><td colspan="5" class="text-center py-16 text-red-500 font-bold">❌ Gagal terhubung ke Server Golang (Port 8080)</td></tr>';
+                }
+                if (apiStatus) {
+                    apiStatus.textContent = 'Offline';
+                    apiStatus.className = 'text-red-600 font-bold';
+                    if (apiIndicator) apiIndicator.className = 'w-2 h-2 rounded-full bg-red-500';
+                }
+            }
+        }
+
+        function renderTable(searchTerm: string = ''): void {
+            const tableBody = document.getElementById('table-body') as HTMLElement;
+            const filteredGroups = allGroups.filter(g => 
+                g.nama.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                g.deskripsi.toLowerCase().includes(searchTerm.toLowerCase())
+            );
+
+            tableBody.innerHTML = filteredGroups.map((grup, index) => `
+                <tr class="hover:bg-slate-50/80 transition-colors group animate-slide-up" style="animation-delay: ${index * 50}ms; opacity: 0;" data-id="${grup.id}">
+                    <td class="px-6 py-4 text-center text-slate-500 font-medium">${index + 1}</td>
+                    <td class="px-6 py-4 text-center">
+                        <button class="akses-btn bg-indigo-50 text-indigo-600 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-indigo-100 hover:-translate-y-0.5 transition-all">Akses</button>
+                    </td>
+                    <td class="px-6 py-4 font-bold text-slate-700">${grup.nama}</td>
+                    <td class="px-6 py-4 text-slate-500 max-w-xs truncate" title="${grup.deskripsi}">${grup.deskripsi}</td>
+                    <td class="px-6 py-4 text-center">
+                        <div class="flex justify-center gap-2 opacity-60 group-hover:opacity-100 transition-opacity">
+                            <button class="edit-btn w-8 h-8 flex items-center justify-center rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100 hover:scale-110 transition-all" title="Edit">📝</button>
+                            <button class="delete-btn w-8 h-8 flex items-center justify-center rounded-lg bg-red-50 text-red-600 hover:bg-red-100 hover:scale-110 transition-all" title="Hapus">✖</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function handleTableClick(e: MouseEvent): void {
+            const target = e.target as HTMLElement;
+            const tr = target.closest('tr') as HTMLElement;
+            if (!tr) return;
+
+            const id = parseInt(tr.dataset.id || '0');
+            const grup = allGroups.find(g => g.id === id);
+
+            if (target.closest('.akses-btn') && grup) {
+                showToast(`✅ Akses diberikan ke grup "${grup.nama}"`, 'success');
+            } else if (target.closest('.edit-btn') && grup) {
+                editGroup(grup);
+            } else if (target.closest('.delete-btn')) {
+                deleteGroup(id, grup?.nama || '');
+            }
+        }
+
+        function handleSearch(e: Event): void {
+            const target = e.target as HTMLInputElement;
+            const searchTerm = target.value;
+            const clearBtn = document.getElementById('btn-clear-search') as HTMLElement;
+            renderTable(searchTerm);
+            if (clearBtn) clearBtn.classList.toggle('hidden', !searchTerm);
+        }
+
+        function clearSearch(): void {
+            const searchInput = document.getElementById('search-input') as HTMLInputElement;
+            const clearBtn = document.getElementById('btn-clear-search') as HTMLElement;
+            if (searchInput) searchInput.value = '';
+            if (clearBtn) clearBtn.classList.add('hidden');
+            renderTable();
+        }
+
+        function openModal(grup: Grup | null): void {
+            currentEditId = grup ? grup.id : null;
+            const inputNama = document.getElementById('input-nama') as HTMLInputElement;
+            const inputDeskripsi = document.getElementById('input-deskripsi') as HTMLTextAreaElement;
+            const modalTitle = document.querySelector('#modal-title') as HTMLElement;
+            const modal = document.getElementById('modal-grup') as HTMLElement;
+            const btnSave = document.getElementById('btn-save') as HTMLButtonElement;
+
+            if (inputNama) inputNama.value = grup?.nama || '';
+            if (inputDeskripsi) inputDeskripsi.value = grup?.deskripsi || '';
+            if (modalTitle) modalTitle.textContent = grup ? 'Edit Grup' : 'Tambah Grup Baru';
+            if (btnSave) btnSave.textContent = grup ? '💾 Update' : 'Simpan Data';
+            
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeAllModals(): void {
+            const modalGrup = document.getElementById('modal-grup') as HTMLElement;
+            
+            if (modalGrup) {
+                modalGrup.classList.add('hidden');
+                modalGrup.classList.remove('flex');
+            }
+            currentEditId = null;
+        }
+
+        async function saveGroup(): Promise<void> {
+            const inputNama = document.getElementById('input-nama') as HTMLInputElement;
+            const inputDeskripsi = document.getElementById('input-deskripsi') as HTMLTextAreaElement;
+            const btnSave = document.getElementById('btn-save') as HTMLButtonElement;
+
+            const nama = inputNama?.value.trim() || '';
+            const deskripsi = inputDeskripsi?.value.trim() || '';
+
+            if (!nama || !deskripsi) {
+                showToast('❌ Nama dan Deskripsi wajib diisi!', 'error');
+                return;
+            }
+
+            if (btnSave) {
+                btnSave.disabled = true;
+                btnSave.textContent = '⏳ Menyimpan...';
+            }
+
+            try {
+                let response: Response;
+                if (currentEditId) {
+                    response = await fetch(`http://localhost:8080/api/groups/${currentEditId}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ nama, deskripsi })
+                    });
+                } else {
+                    response = await fetch('http://localhost:8080/api/groups', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ nama, deskripsi })
+                    });
+                }
+
+                if (response.ok) {
+                    showToast('✅ Data berhasil disimpan!', 'success');
+                    closeAllModals();
+                    const searchInput = document.getElementById('search-input') as HTMLInputElement;
+                    fetchGroups(searchInput?.value || '');
+                } else {
+                    // Menambahkan penegasan tipe data (Type Assertion) agar TypeScript tidak membacanya sebagai 'unknown'
+                    const errorData = await response.json() as { error?: string };
+                    showToast(`❌ ${errorData.error || 'Gagal menyimpan data'}`, 'error');
+                }
+            } catch (error) {
+                showToast('❌ Kesalahan jaringan. Pastikan backend di port 8080', 'error');
+            } finally {
+                if (btnSave) {
+                    btnSave.disabled = false;
+                    btnSave.textContent = currentEditId ? '💾 Update' : '✅ Save';
+                }
+            }
+        }
+
+        async function deleteGroup(id: number, nama: string): Promise<void> {
+            if (!confirm(`Apakah Anda yakin ingin menghapus grup "${nama}"?`)) return;
+
+            try {
+                const response = await fetch(`http://localhost:8080/api/groups/${id}`, { method: 'DELETE' });
+                if (response.ok) {
+                    showToast(`🗑️ Grup "${nama}" berhasil dihapus`, 'success');
+                    fetchGroups();
+                } else {
+                    showToast('❌ Gagal hapus grup', 'error');
+                }
+            } catch (error) {
+                showToast('❌ Error jaringan', 'error');
+            }
+        }
+
+        function editGroup(grup: Grup): void {
+            openModal(grup);
+        }
+
+        function showToast(message: string, type: 'success' | 'error' | 'info' = 'info'): void {
+            const toast = document.createElement('div');
+            toast.className = `fixed top-4 right-4 z-[1000] p-4 rounded-xl shadow-2xl text-sm font-bold transform translate-x-full transition-all duration-300 ${
+                type === 'success' ? 'bg-green-500 text-white' :
+                type === 'error' ? 'bg-red-500 text-white' : 'bg-blue-500 text-white'
+            }`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => toast.classList.remove('translate-x-full'), 100);
+            setTimeout(() => {
+                toast.classList.add('translate-x-full');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</MainLayout>

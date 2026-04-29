@@ -1,0 +1,93 @@
+---
+const pathname = Astro.url.pathname;
+const isMasterData = pathname.startsWith('/master-');
+---
+
+<aside class="w-64 fixed left-0 top-0 h-screen bg-white/80 backdrop-blur-xl border-r border-slate-200 shadow-2xl z-40 transition-all duration-300 transform -translate-x-full lg:translate-x-0" id="sidebar">
+  
+  <div class="h-20 flex items-center px-6 border-b border-slate-200 font-black text-2xl text-slate-900 tracking-tight bg-gradient-to-r from-blue-50 to-indigo-50">
+    JDIH 
+    <span class="ml-1.5 flex font-bold">
+        <span class="text-[#269CD6]">B</span>
+        <span class="text-[#DC1D5D]">K</span>
+        <span class="text-[#269CD6]">N</span>
+    </span>
+  </div>
+  
+  <div class="p-6 overflow-y-auto h-[calc(100vh-5rem)] custom-scrollbar space-y-6">
+    <div>
+      <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-4 px-1">Utama</div>
+      <a href="/" class={`flex items-center p-3 rounded-xl font-semibold group transition-all duration-200 no-underline ${pathname === '/' ? 'bg-[#269CD6]/10 text-[#269CD6] shadow-sm border border-[#269CD6]/20 hover:bg-[#269CD6]/20' : 'text-slate-700 hover:bg-slate-50 border border-transparent'}`}>
+        <svg class="w-5 h-5 mr-3 opacity-90 group-hover:opacity-100 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+        Dashboard
+      </a>
+    </div>
+
+    <div>
+      <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-4 px-1">Modul Sistem</div>
+      
+      <div class="mb-4">
+        <div class="flex items-center p-3 rounded-xl cursor-pointer group hover:bg-slate-50 transition-all duration-200 master-menu relative">
+          <div class="flex items-center gap-3 flex-1">
+            <svg class="w-5 h-5 opacity-80 group-hover:opacity-100 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path></svg>
+            <span class={isMasterData ? "font-bold text-[#269CD6]" : "text-slate-700"}>Master Data</span>
+          </div>
+          <span class={`text-slate-400 group-hover:text-slate-600 transition-all icon-panah ${isMasterData ? 'rotate-90' : ''}`}>›</span>
+        </div>
+        <ul class={`ml-6 mt-2 space-y-1 submenu overflow-hidden transition-all duration-300 ${isMasterData ? 'opacity-100 visible max-h-96' : 'opacity-0 invisible max-h-0'}`}>
+          <li><a href="/master-pengguna" class={`block py-2 text-sm font-medium hover:translate-x-1 transition-all ${pathname === '/master-pengguna' ? 'text-[#269CD6] font-bold translate-x-1' : 'text-slate-600 hover:text-[#269CD6]'}`}>Master Pengguna</a></li>
+          <li><a href="/master-menu" class={`block py-2 text-sm font-medium hover:translate-x-1 transition-all ${pathname === '/master-menu' ? 'text-[#269CD6] font-bold translate-x-1' : 'text-slate-600 hover:text-[#269CD6]'}`}>Master Menu</a></li>
+          <li><a href="/master-grup" class={`block py-2 text-sm font-medium hover:translate-x-1 transition-all ${pathname === '/master-grup' ? 'text-[#269CD6] font-bold translate-x-1' : 'text-slate-600 hover:text-[#269CD6]'}`}>Master Grup</a></li>
+        </ul>
+      </div>
+
+      <div class="space-y-2">
+        {[
+          {href: '/master-dokumen', iconPath: 'M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z', label: 'Master Dokumen'},
+          {href: '/dokumen', iconPath: 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z', label: 'Dokumen'},
+          {href: '/perbaikan-dokumen', iconPath: 'M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z', label: 'Perbaikan Dokumen'},
+          {href: '/verifikasi', iconPath: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z', label: 'Verifikasi'},
+          {href: '/publish-dokumen', iconPath: 'M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9', label: 'Publish Dokumen'},
+          {href: '/synchronize', iconPath: 'M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15', label: 'Synchronize'},
+          {href: '/rancangan-hukum', iconPath: 'M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3', label: 'Rancangan Hukum'}
+        ].map(item => {
+          const isActive = pathname === item.href;
+          return (
+          <a href={item.href} class={`flex items-center p-3 rounded-xl font-medium group transition-all duration-200 no-underline ${isActive ? 'bg-[#269CD6]/10 text-[#269CD6] shadow-sm border border-[#269CD6]/20' : 'text-slate-700 hover:bg-slate-50 border border-transparent'}`}>
+            <svg class="w-5 h-5 mr-3 opacity-80 group-hover:opacity-100 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={item.iconPath}></path>
+            </svg>
+            {item.label}
+            <span class={`ml-auto group-hover:text-slate-600 ${isActive ? 'text-[#269CD6]' : 'text-slate-400'}`}>›</span>
+          </a>
+        )})}
+      </div>
+    </div>
+  </div>
+</aside>
+
+<script>
+  // KODE ORIGINAL DROP-DOWN SIDEBAR ANDA
+  document.addEventListener('DOMContentLoaded', () => {
+    const masterMenu = document.querySelector('.master-menu');
+    const submenu = document.querySelector('.submenu');
+    const iconPanah = document.querySelector('.icon-panah');
+    
+    if (masterMenu && submenu && iconPanah) {
+      masterMenu.addEventListener('click', () => {
+        submenu.classList.toggle('opacity-100');
+        submenu.classList.toggle('invisible');
+        submenu.classList.toggle('max-h-0');
+        submenu.classList.toggle('max-h-96');
+        iconPanah.classList.toggle('rotate-90');
+      });
+    }
+  });
+</script>
+
+<style>
+  .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+  .custom-scrollbar::-webkit-scrollbar-track { background: transparent; border-radius: 10px; }
+  .custom-scrollbar::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 10px; }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #d1d5db; }
+</style>

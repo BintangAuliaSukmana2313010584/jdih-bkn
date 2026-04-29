@@ -1,0 +1,48 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout title="Master Menu">
+    <div class="max-w-4xl mx-auto bg-white rounded-[2rem] shadow-xl p-10 border border-slate-100">
+        <div class="mb-10">
+            <h1 class="text-3xl font-bold text-slate-800 tracking-tight">Master Menu Sistem</h1>
+            <p class="text-sm text-slate-500 mt-1">Manajemen struktur navigasi aplikasi JDIH</p>
+        </div>
+
+        <div class="space-y-5">
+            <div class="group flex items-center p-6 border border-slate-200 rounded-2xl hover:border-[#269CD6] hover:bg-[#269CD6]/5 hover:shadow-md transition-all duration-300 cursor-pointer">
+                <div class="w-12 h-12 bg-slate-50 rounded-xl flex items-center justify-center text-slate-400 group-hover:bg-[#269CD6]/10 group-hover:text-[#269CD6] transition-all mr-5">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg text-slate-700 group-hover:text-[#269CD6] transition-colors">Dashboard</h3>
+                    <p class="text-sm text-slate-500">Ringkasan statistik lengkap</p>
+                </div>
+            </div>
+
+            <div class="group flex items-center p-6 border border-slate-200 rounded-2xl hover:border-[#DC1D5D] hover:bg-[#DC1D5D]/5 hover:shadow-md transition-all duration-300 cursor-pointer">
+                <div class="w-12 h-12 bg-slate-50 rounded-xl flex items-center justify-center text-slate-400 group-hover:bg-[#DC1D5D]/10 group-hover:text-[#DC1D5D] transition-all mr-5">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path></svg>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg text-slate-700 group-hover:text-[#DC1D5D] transition-colors">Master Data</h3>
+                    <p class="text-sm text-slate-500">Pengelolaan grup & pengguna</p>
+                </div>
+            </div>
+
+            <div class="relative overflow-hidden flex items-center p-6 bg-gradient-to-r from-[#269CD6] to-[#407BFF] text-white rounded-2xl shadow-xl shadow-blue-200/50 group transition-all duration-300 hover:scale-[1.01]">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full blur-3xl -translate-y-10 translate-x-10"></div>
+                <div class="relative z-10 w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center backdrop-blur-md border border-white/30 mr-5">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
+                </div>
+                <div class="relative z-10">
+                    <div class="flex items-center gap-2 mb-1">
+                        <h3 class="font-bold text-lg">Master Menu</h3>
+                        <span class="bg-white/20 text-[10px] px-2 py-0.5 rounded-full uppercase font-black border border-white/20">Active</span>
+                    </div>
+                    <p class="text-blue-100 text-sm opacity-90">Anda sedang berada di halaman ini <span class="inline-block animate-bounce ml-1 text-base">↖️</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</MainLayout>

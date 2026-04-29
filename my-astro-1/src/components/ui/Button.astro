@@ -1,0 +1,26 @@
+---
+interface Props {
+  variant?: 'primary' | 'secondary' | 'danger';
+  size?: 'sm' | 'md' | 'lg';
+  className?: string;
+}
+const { variant = 'primary', size = 'md', className = '' } = Astro.props;
+---
+
+<button class="inline-flex items-center gap-2 font-semibold transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-offset-2 rounded-xl shadow-sm {className}">
+  <slot />
+</button>
+
+<style>
+  button {
+    @apply px-4 py-2;
+  }
+  [variant="primary"] { @apply bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:from-blue-700 hover:to-indigo-700 shadow-md hover:shadow-lg focus:ring-blue-500 focus:ring-offset-slate-100; }
+  [variant="secondary"] { @apply bg-slate-100 text-slate-700 hover:bg-slate-200 focus:ring-slate-500 focus:ring-offset-slate-100; }
+  [variant="danger"] { @apply bg-red-500 text-white hover:bg-red-600 focus:ring-red-500 focus:ring-offset-slate-100; }
+  [size="sm"] { @apply px-3 py-1.5 text-sm; }
+  [size="lg"] { @apply px-6 py-3 text-lg; }
+</style>
+
+<!-- Premium Button: Variants, sizes, gradient primary, shadows. Tailwind + scoped styles. -->
+

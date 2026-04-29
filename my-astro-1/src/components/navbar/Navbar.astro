@@ -1,0 +1,181 @@
+---
+// src/components/navbar/Navbar.astro
+---
+
+<header class="bg-white border-b border-slate-200 h-20 px-8 flex items-center justify-between sticky top-0 z-20 shadow-sm">
+    
+    <button id="sidebar-toggle" class="p-2 -ml-2 text-slate-400 hover:text-blue-600 transition-colors rounded-xl hover:bg-slate-50 cursor-pointer">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h7"></path></svg>
+    </button>
+
+    <div class="flex items-center gap-5 md:gap-6">
+        
+        <div class="relative" id="notif-container">
+            <button id="notif-btn" class="relative p-2 text-slate-400 hover:text-blue-500 transition-colors cursor-pointer rounded-full hover:bg-slate-50" title="Notifikasi">
+                <span class="text-xl">🔔</span>
+                <span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white animate-pulse"></span>
+            </button>
+
+            <div id="notif-dropdown" class="absolute right-0 mt-3 w-80 bg-white rounded-xl shadow-xl border border-slate-100 opacity-0 invisible transform translate-y-2 transition-all duration-200 z-50 overflow-hidden">
+                <div class="p-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+                    <span class="font-bold text-slate-700">Notifikasi Baru</span>
+                    <span class="text-xs font-semibold text-blue-500 cursor-pointer hover:text-blue-700 transition-colors">Tandai dibaca</span>
+                </div>
+                <div class="max-h-80 overflow-y-auto custom-scrollbar">
+                    <div class="p-4 border-b border-slate-50 hover:bg-blue-50/50 transition-colors cursor-pointer">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex shrink-0 items-center justify-center text-sm">📄</div>
+                            <div>
+                                <p class="text-sm text-slate-600 font-medium leading-snug mb-1">Dokumen <strong>PerBKN No.5</strong> menunggu verifikasi Anda.</p>
+                                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">5 Menit yang lalu</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4 border-b border-slate-50 hover:bg-blue-50/50 transition-colors cursor-pointer">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex shrink-0 items-center justify-center text-sm">✅</div>
+                            <div>
+                                <p class="text-sm text-slate-600 font-medium leading-snug mb-1">Pengajuan revisi dokumen telah disetujui oleh Super Admin.</p>
+                                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">2 Jam yang lalu</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-3 text-center border-t border-slate-100 bg-slate-50/50">
+                    <a href="/notifikasi" class="text-xs font-bold text-blue-600 hover:text-blue-800 transition-colors no-underline">Lihat Semua Notifikasi</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="relative" id="setting-container">
+            <button id="setting-btn" class="p-2 text-slate-400 hover:text-blue-500 transition-colors cursor-pointer rounded-full hover:bg-slate-50" title="Pengaturan">
+                <span class="text-xl">⚙️</span>
+            </button>
+
+            <div id="setting-dropdown" class="absolute right-0 mt-3 w-56 bg-white rounded-xl shadow-xl border border-slate-100 opacity-0 invisible transform translate-y-2 transition-all duration-200 z-50">
+                <div class="p-2">
+                    <a href="/pengaturan/akun" class="flex items-center gap-3 px-3 py-2.5 text-sm text-slate-600 font-medium hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors no-underline">
+                        <span class="text-lg opacity-80">🔐</span> Keamanan Akun
+                    </a>
+                    <a href="/pengaturan/tampilan" class="flex items-center gap-3 px-3 py-2.5 text-sm text-slate-600 font-medium hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors no-underline">
+                        <span class="text-lg opacity-80">🎨</span> Tampilan & Tema
+                    </a>
+                    <a href="/pengaturan/sistem" class="flex items-center gap-3 px-3 py-2.5 text-sm text-slate-600 font-medium hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors no-underline">
+                        <span class="text-lg opacity-80">🎛️</span> Konfigurasi Sistem
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="h-8 w-px bg-slate-200 hidden md:block"></div>
+
+        <div class="relative" id="profile-container">
+            <button id="profile-btn" class="flex items-center gap-3 p-1.5 md:pr-4 bg-white md:border md:border-slate-200 rounded-full hover:border-blue-300 hover:shadow-md transition-all cursor-pointer">
+                <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-sm shadow-inner">
+                    A
+                </div>
+                <div class="text-left hidden md:block">
+                    <div class="text-sm font-bold text-slate-700 leading-none mb-1">Anita Sri Handayani</div>
+                    <div class="text-[10px] text-blue-500 font-bold uppercase tracking-wider">Admin Super</div>
+                </div>
+                <span class="text-slate-400 ml-1 text-xs transition-transform duration-200 hidden md:block" id="profile-arrow">▼</span>
+            </button>
+
+            <div id="profile-dropdown" class="absolute right-0 mt-3 w-56 bg-white rounded-xl shadow-xl border border-slate-100 opacity-0 invisible transform translate-y-2 transition-all duration-200 z-50">
+                <div class="p-4 border-b border-slate-50 block md:hidden bg-slate-50/50 rounded-t-xl">
+                    <div class="text-sm font-bold text-slate-700">Anita Sri Handayani</div>
+                    <div class="text-[10px] text-blue-500 font-bold uppercase mt-1">Admin Super</div>
+                </div>
+                <div class="p-2">
+                    <a href="/profil" class="flex items-center gap-3 px-3 py-2.5 text-sm text-slate-600 font-medium hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors no-underline">
+                        <span class="text-lg opacity-80">👤</span> Profil Saya
+                    </a>
+                    <a href="/aktivitas" class="flex items-center gap-3 px-3 py-2.5 text-sm text-slate-600 font-medium hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors no-underline">
+                        <span class="text-lg opacity-80">📋</span> Log Aktivitas
+                    </a>
+                </div>
+                <div class="p-2 border-t border-slate-100">
+                    <button id="btn-logout" class="w-full flex items-center gap-3 px-3 py-2.5 text-sm text-red-600 font-medium hover:bg-red-50 rounded-lg transition-colors cursor-pointer text-left">
+                        <span class="text-lg opacity-80">🚪</span> Keluar (Logout)
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</header>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- SCRIPT TOGGLE SIDEBAR (FIXED) ---
+        const sidebar = document.getElementById('sidebar');
+        const mainContent = document.getElementById('main-content');
+        const toggleBtn = document.getElementById('sidebar-toggle');
+
+        if (toggleBtn && sidebar && mainContent) {
+            toggleBtn.addEventListener('click', () => {
+                if (window.innerWidth >= 1024) {
+                    sidebar.classList.toggle('lg:translate-x-0');
+                } else {
+                    sidebar.classList.toggle('-translate-x-full');
+                }
+                mainContent.classList.toggle('lg:ml-64');
+            });
+        }
+
+        // --- KODE ASLI DROPDOWN (DENGAN PERBAIKAN TYPESCRIPT) ---
+        const menus = [
+            { btn: document.getElementById('notif-btn'), dropdown: document.getElementById('notif-dropdown'), container: document.getElementById('notif-container') },
+            { btn: document.getElementById('setting-btn'), dropdown: document.getElementById('setting-dropdown'), container: document.getElementById('setting-container') },
+            { btn: document.getElementById('profile-btn'), dropdown: document.getElementById('profile-dropdown'), container: document.getElementById('profile-container'), arrow: document.getElementById('profile-arrow') }
+        ];
+
+        function closeAllExcept(exceptDropdown: HTMLElement | null) {
+            menus.forEach(menu => {
+                if (menu.dropdown && menu.dropdown !== exceptDropdown && !menu.dropdown.classList.contains('invisible')) {
+                    menu.dropdown?.classList.add('opacity-0', 'invisible', 'translate-y-2');
+                    menu.dropdown?.classList.remove('translate-y-0');
+                    if (menu.arrow) menu.arrow.classList.remove('rotate-180');
+                }
+            });
+        }
+
+        menus.forEach(menu => {
+            if (menu.btn && menu.dropdown) {
+                menu.btn.addEventListener('click', (e) => {
+                    e.stopPropagation(); 
+                    closeAllExcept(menu.dropdown); 
+                    
+                    menu.dropdown?.classList.toggle('opacity-0');
+                    menu.dropdown?.classList.toggle('invisible');
+                    menu.dropdown?.classList.toggle('translate-y-2');
+                    menu.dropdown?.classList.toggle('translate-y-0');
+                    if (menu.arrow) menu.arrow.classList.toggle('rotate-180');
+                });
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            const target = e.target as Node;
+            menus.forEach(menu => {
+                if (menu.container && menu.dropdown && !menu.container.contains(target)) {
+                    if (!menu.dropdown.classList.contains('invisible')) {
+                        menu.dropdown?.classList.add('opacity-0', 'invisible', 'translate-y-2');
+                        menu.dropdown?.classList.remove('translate-y-0');
+                        if (menu.arrow) menu.arrow.classList.remove('rotate-180');
+                    }
+                }
+            });
+        });
+
+        const btnLogout = document.getElementById('btn-logout');
+        if (btnLogout) {
+            btnLogout.addEventListener('click', () => {
+                if (confirm('Apakah Anda yakin ingin keluar dari JDIH BKN?')) {
+                    alert('Anda telah berhasil logout.');
+                    window.location.href = '/login'; 
+                }
+            });
+        }
+    });
+</script>

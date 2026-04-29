@@ -1,0 +1,80 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout title="Master Dokumen">
+    <div class="max-w-6xl mx-auto animate-fade-in">
+        <div class="flex items-center justify-between mb-8 bg-linear-to-r from-slate-50 to-blue-50 border border-slate-100 p-6 rounded-2xl shadow-sm">
+            <div>
+                <h1 class="text-3xl font-bold text-slate-800 tracking-tight">Master Dokumen</h1>
+                <p class="text-xs text-slate-500 mt-1">Status API: <span id="api-status" class="text-amber-500 font-bold">Menghubungkan...</span></p>
+            </div>
+        </div>
+
+        <div id="dokumen-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-slide-up" style="animation-delay: 100ms; opacity: 0;">
+            <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-green-500 hover:shadow-lg transition-all cursor-pointer group">
+                <h3 class="font-bold text-xl mb-2 group-hover:text-slate-900 transition-colors">📚 Peraturan</h3>
+                <p class="text-slate-600">Kelola peraturan baru</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-blue-500 hover:shadow-lg transition-all cursor-pointer group">
+                <h3 class="font-bold text-xl mb-2 group-hover:text-slate-900 transition-colors">📄 SK & Keputusan</h3>
+                <p class="text-slate-600">Surat keputusan direktur</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-purple-500 hover:shadow-lg transition-all cursor-pointer group">
+                <h3 class="font-bold text-xl mb-2 group-hover:text-slate-900 transition-colors">⚖️ Putusan</h3>
+                <p class="text-slate-600">Putusan pengadilan</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initMasterDokumen();
+        });
+
+        async function initMasterDokumen() {
+            const container = document.getElementById('dokumen-container');
+            const statusEl = document.getElementById('api-status');
+            
+            try {
+                // Panggil API yang benar untuk Master Dokumen
+                const res = await fetch('http://localhost:8080/api/master-dokumen');
+                if (!res.ok) throw new Error('API Error');
+                const data = await res.json();
+                
+                // Masukkan data backend ke HTML (DOM Manipulation)
+                if (container && data.length > 0) {
+                    container.innerHTML = ''; // Hapus kartu statis lama
+                    
+                    data.forEach((doc: any) => {
+                        const card = document.createElement('div');
+                        // doc.Warna (Golang) / doc.warna (JSON) -> pastikan field struct Golang Anda sesuai
+                        const warna = doc.warna || doc.color || doc.Warna || 'border-slate-500';
+                        const judul = doc.judul || doc.Judul;
+                        const icon = doc.icon || doc.Icon;
+                        const deskripsi = doc.deskripsi || doc.Deskripsi || doc.desc;
+
+                        card.className = `bg-white p-6 rounded-xl shadow-md border-l-4 ${warna} hover:shadow-lg transition-all cursor-pointer group`;
+                        card.innerHTML = `
+                            <h3 class="font-bold text-xl mb-2 group-hover:text-slate-900 transition-colors">${icon} ${judul}</h3>
+                            <p class="text-slate-600">${deskripsi}</p>
+                        `;
+                        container.appendChild(card);
+                    });
+                }
+                
+                if (statusEl) {
+                    statusEl.textContent = 'Terhubung';
+                    statusEl.className = 'text-green-500 font-bold';
+                }
+                console.log("Data Dokumen Berhasil Dimuat:", data);
+            } catch (e) {
+                console.error("Backend Offline");
+                if (statusEl) {
+                    statusEl.textContent = 'Offline';
+                    statusEl.className = 'text-red-500 font-bold';
+                }
+            }
+        }
+    </script>
+</MainLayout>
